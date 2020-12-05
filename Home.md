@@ -11,13 +11,13 @@ Caffeine can get but it is not limited to: getting the credentials of social med
 
 ## III.III What technologies have I used?
 
-* • Python Programming language
-* • VBScript
-* • Batch Scripting
-* • SMTP
-* • Loggers
-* • String-searching
-* • MIME
+* Python Programming language
+* VBScript
+* Batch Scripting
+* SMTP
+* Loggers
+* String-searching
+* MIME
 
 - Python
 
