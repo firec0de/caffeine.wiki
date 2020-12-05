@@ -19,12 +19,16 @@ Caffeine can get but it is not limited to: getting the credentials of social med
 * String-searching
 * MIME
 
-- Python
+** Python**
 
 I choose to develop this project in Python despite having done Java as a primary language the whole three years of my degree I found myself to be more confident in using python for this malware. Despite this after converting java files into JAR for execution a lot of applications found it suspicious due to the increasing amount of malicious JAR files in the internet. Another reason is that I found most of the libraries ready in python whilst in java it requires downloading and installing them individually.
-- VBScript
+
+*  VBScript
+
 Using Vbs script was actually the only and the easiest way to go, VBScript being an active scripting language developed by Microsoft and based in visual basic it works in every windows machine already preinstalled, so running a vbs script would work in every Windows machine.
-- Batch Script
+
+*  Batch Script
+
 Batch files are script files in DOS and Microsoft Windows they consists of commands that are executed line by line from the cmd. These commands are written in a text file then stored with the .bat extension. Every Windows computer has a CMD and will execute the commands without problem. This contributes to the main idea of having this malware comprehensively run on every windows computer.
 
 
