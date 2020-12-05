@@ -1,15 +1,16 @@
-III. The development of “Caffeine”
+# III. The development of “Caffeine”
 
-III.I How it started?
+## III.I How it started?
 I started the development of caffeine after the enrollment in my bachelors program in this university having this thesis in mind I have worked towards the perfection of my malware.
 The development of this keylogger was hard I have used the knowledge from the different courses I have taken in class in addition to the independent reading outside class. Some crucial technologies of the project I have learned on my own like Python programming language, batch scripting and vbs, but important is also the methodology I used and logic which I got form school especially the programming , network and security related courses. I go with the saying, to catch a criminal you must think as a criminal so I did my best into learning everything I needed to make this keylogger what it is today. I choose to name it caffeine because of the high amount of caffeine that was going into my body to stay up all night while developing this malware.
 
-III.II What is “Caffeine”?
+## III.II What is “Caffeine”?
 
 Caffeine is a computer malware, more specifically a fully undetectable keylogger that is also capable of data exfiltration. The malwarecopies itself in a hidden windows directory and logs all the key presses. It stores them in a text fileadding the timestamp of each key press, searches for sensitive files in the targets computer and mails these to a specific email address each time thecomputer starts.
 Caffeine can get but it is not limited to: getting the credentials of social media accounts, bank passwords, bank statements, emails, files, usage patterns of the victim and other confidential and private information. The keylogger also offers the possibility of further extension up to a certain point that does not raise any flags in the system thus triggering the Antivirus. Caffeine at the moment is FUD meaning fully undetectable by the Antivirus that is tested and proved.
 
-III.III What technologies have I used?
+## III.III What technologies have I used?
+
 • Python Programming language
 • VBScript
 • Batch Scripting
@@ -26,7 +27,7 @@ Using Vbs script was actually the only and the easiest way to go, VBScript being
 Batch files are script files in DOS and Microsoft Windows they consists of commands that are executed line by line from the cmd. These commands are written in a text file then stored with the .bat extension. Every Windows computer has a CMD and will execute the commands without problem. This contributes to the main idea of having this malware comprehensively run on every windows computer.
 
 
-III.IV How does “Caffeine” work?
+## III.IV How does “Caffeine” work?
 
 Caffeine is started from one.vbs which is used to run the first.bat script hidden with no pop-ups or command line.
 WshShell is a generic name for a powerful object that enables you to query and interact with various aspects of the Windows shell. It can display information to the user, run applications, create shortcuts, work with the Registry, and control Windows' environment variables.[11]
@@ -41,13 +42,13 @@ As we can see our variable name points up to the Roaming folder where deep insid
 where it will reside, the name, the application where does it point to and the icon. (See appendix B for detailed information) Below is a diagram that displays this first part of the malware activity.
 Since I have copied the autorun file in the startup folder now the keylogger starts working every time the computer starts, executing caffeine.exe and caffeineMeter.exe.
 
-III.V Caffeine
+## III.V Caffeine
 
 Execution order is caffeine then caffeineMeter so firstly it starts logging the key presses and directly storing them in a text file named coffee.txt after that caffeineMeter gets executed which searches for sensitive files in the computer’s victim and mails both the file if found and coffee.txt from the logger to an email address. Caffeine is a compiled python file to exe that logs every key press using the pynput and logging libraries more specifically it uses the Key and Listener from pynput.keyboard. This library allows you to control and monitor input devices. It contains subpackages for each type of input device supported: pynput. mouse Contains classes for controlling and monitoring a mouse or trackpad. pynput. keyboard Contains classes for controlling and monitoring the keyboard. [12][13]
 Firstly I have set the basic configurations; I have specified a filename so that a file handler is created using the specified name., the directory and the format which the key presses will be stored which is the time it was pressed and the key. Method on_press gets key as a parameter and for every key that is pressed it get the value of that key as a string. We also collect the events until released for example if user holds down a key it won’t only save that key once but the whole time it is still pressed.[13] (See Appendix D for detailed information)
 
 
-III.VI CaffeineMeter
+## III.VI CaffeineMeter
 
 
 This other part of the malware is a bit more complicated because it involves multiple libraries such as smtplib, socket, encoders, os and parts of the MIME library (MIME multipart, MIME base and MIME text). The first function is called milk I choose this name because it reassembles the milking process of a cow when extracting a file from the directory. I added this data exfiltration feature lately, before this class was only used to send the coffee.txt logs that caffeine produces.
@@ -62,6 +63,14 @@ The connection to the SMTP server is done by firstly naming a variable server th
 In the end of the file I call the method sendMail() in order to execute it with the parameters set above twice; once with the variable filename and second with the variable filename2 where the first has attached coffee.txt from caffeine.exe and the second sends the same except attached is the file that is returned from the method milk(), the sensitive data.
 In the end we get two emails in the inbox giving us the victim’s key logs of the whole day everyday and their sensitive data updated because the scan runs every time the computer starts. (See Appendix E for detailed information)
 
-IV. Caffeine Decrypter
+## IV. Caffeine Decrypter
+
 Caffeine stores its key presses in coffee.txt line by line, but finding credentials or reading in a vertical form is hard so I choose do create a simple java application that gets the content of that folder and displays it in a readable and clear format. The application consists simply of a panel with a text area, a label and a button. The design was done using the JswingGUI toolkit for java. When the button “Decrypt” is clicked the a new scanner object is called to search for a file named coffee.txt if found it shows Decrypting . . . and reads the text file line by line.
 The logs are saved in the format shown below in Figure 16 including the date and time and the key pressed in between apostrophes ‘a’. The loop searches if a row contains an apostrophe ’ character in the lines gets the position of that character and gets the substring that its after that apostrophe up until the end removing also the last character which is the second apostrophe. It does this procedure for every line in the log and when finished it displays clearly the logs in the text area above. See Figure 17. (Appendix F for detailed information) [19] [20]
+
+![](https://drive.google.com/file/d/1VxeWUncwrAjbISqoZO8viEOEgQ3tMh5v/view?usp=sharing)
+![](https://drive.google.com/file/d/1gDyJk2FioCubcBNj0KmQUl5BR3sY2bSE/view?usp=sharing)
+![](https://drive.google.com/file/d/1WzE1Wn6PK9YSCXNNlpifSOuULrJYQo_d/view?usp=sharing)
+![](https://drive.google.com/file/d/1iP32ePwNjWdc0HcJZG1Mxp0ePYbuQqQH/view?usp=sharing)
+![](https://drive.google.com/file/d/1RCW0H-6DWQNAALLj_INAky2MVhVhKA1g/view?usp=sharing)
+![](https://drive.google.com/file/d/1gskkLF01ZYlYBPCjIzSVj6YMGvL3lh-q/view?usp=sharing)
